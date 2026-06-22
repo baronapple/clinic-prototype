@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book an appointment — Lumen Aesthetics</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10.5" stroke="#3E6259" stroke-width="1.1"/>
+        <circle cx="12" cy="12" r="6.5" stroke="#3E6259" stroke-width="1.1"/>
+        <circle cx="12" cy="12" r="2.5" stroke="#C9A875" stroke-width="1.1"/>
+      </svg>
+      Lumen Aesthetics
+    </a>
+    <nav class="nav-links">
+      <a href="tixel.html">Tixel</a>
+      <a href="hifu.html">HIFU</a>
+      <a href="fat-freezing.html">Fat Freezing</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="contact.html" class="btn btn-outline btn-small">Free consultation</a>
+      <a href="book.html" class="btn btn-primary btn-small">Book now</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap booking-header">
+  <span class="eyebrow">Book an appointment</span>
+  <h1>Choose your treatment, date and time.</h1>
+  <p>Already had a consultation, or know exactly what you need? Reserve a slot below. New here? We'd suggest a <a href="contact.html" style="color: var(--teal); text-decoration: underline;">free consultation</a> first.</p>
+
+  <div class="booking-steps" id="step-tabs">
+    <div class="booking-step-tab active" data-step="1"><span class="n">01</span>Treatment</div>
+    <div class="booking-step-tab" data-step="2"><span class="n">02</span>Date &amp; time</div>
+    <div class="booking-step-tab" data-step="3"><span class="n">03</span>Your details</div>
+  </div>
+</div>
+
+<div class="wrap booking-body">
+
+  <!-- STEP 1 -->
+  <div class="booking-layout" id="step-1">
+    <div>
+      <p class="panel-title">Select a treatment</p>
+      <div class="service-options">
+        <label class="service-option" data-value="tixel">
+          <input type="radio" name="service" value="tixel">
+          <span class="radio"></span>
+          <span class="opt-body">
+            <strong>Tixel</strong>
+            <span>Skin resurfacing — texture, fine lines, scarring</span>
+          </span>
+        </label>
+        <label class="service-option" data-value="hifu">
+          <input type="radio" name="service" value="hifu">
+          <span class="radio"></span>
+          <span class="opt-body">
+            <strong>HIFU</strong>
+            <span>Non-surgical lift — face &amp; neck tightening</span>
+          </span>
+        </label>
+        <label class="service-option" data-value="fat-freezing">
+          <input type="radio" name="service" value="fat-freezing">
+          <span class="radio"></span>
+          <span class="opt-body">
+            <strong>Fat freezing</strong>
+            <span>Body contouring — stubborn fat reduction</span>
+          </span>
+        </label>
+      </div>
+      <div style="margin-top:32px;">
+        <button class="btn btn-primary" id="to-step-2" disabled>Continue to date &amp; time</button>
+      </div>
+    </div>
+    <div class="summary-card">
+      <h4>Your booking</h4>
+      <div class="summary-row"><span class="k">Treatment</span><span class="v empty" id="sum-service">Not selected</span></div>
+      <div class="summary-row"><span class="k">Date</span><span class="v empty" id="sum-date">—</span></div>
+      <div class="summary-row"><span class="k">Time</span><span class="v empty" id="sum-time">—</span></div>
+      <p class="summary-note">This reserves a time only. Pricing and product details are discussed with your practitioner — nothing is charged here.</p>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="booking-layout" id="step-2" style="display:none;">
+    <div>
+      <p class="panel-title">Select a date</p>
+      <div class="cal-nav">
+        <span class="month-label" id="cal-month-label">June 2026</span>
+        <div class="cal-nav-btns">
+          <button id="cal-prev" aria-label="Previous month">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 3L5 7l4 4" stroke="#10241F" stroke-width="1.3"/></svg>
+          </button>
+          <button id="cal-next" aria-label="Next month">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#10241F" stroke-width="1.3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="cal-grid" id="cal-dow-row">
+        <div class="cal-dow">Sun</div><div class="cal-dow">Mon</div><div class="cal-dow">Tue</div>
+        <div class="cal-dow">Wed</div><div class="cal-dow">Thu</div><div class="cal-dow">Fri</div><div class="cal-dow">Sat</div>
+      </div>
+      <div class="cal-grid" id="cal-days"></div>
+
+      <h4 class="slots-title panel-title" style="margin-top:36px;">Available times <span id="slots-date-label" style="color: var(--ink); text-transform:none; font-family: var(--sans); font-weight:400;"></span></h4>
+      <div id="slot-container">
+        <p class="slot-empty">Select a date to see available times.</p>
+      </div>
+
+      <div style="margin-top:32px; display:flex; gap:12px;">
+        <button class="btn btn-outline" id="back-to-1">Back</button>
+        <button class="btn btn-primary" id="to-step-3" disabled>Continue to your details</button>
+      </div>
+    </div>
+    <div class="summary-card">
+      <h4>Your booking</h4>
+      <div class="summary-row"><span class="k">Treatment</span><span class="v" id="sum-service-2">—</span></div>
+      <div class="summary-row"><span class="k">Date</span><span class="v empty" id="sum-date-2">Not selected</span></div>
+      <div class="summary-row"><span class="k">Time</span><span class="v empty" id="sum-time-2">Not selected</span></div>
+      <p class="summary-note">Slots already booked by other clients are shown crossed out and can't be selected — this reads live availability.</p>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="booking-layout" id="step-3" style="display:none;">
+    <div>
+      <p class="panel-title">Your details</p>
+      <form id="booking-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input type="text" id="f-name" required placeholder="Jane Smith">
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone number</label>
+            <input type="tel" id="f-phone" required placeholder="04XX XXX XXX">
+          </div>
+          <div class="field full">
+            <label for="f-email">Email address</label>
+            <input type="email" id="f-email" required placeholder="jane@email.com">
+          </div>
+          <div class="field full">
+            <label for="f-notes">Anything we should know? (optional)</label>
+            <textarea id="f-notes" placeholder="Allergies, areas of concern, previous treatments..."></textarea>
+          </div>
+        </div>
+        <div style="margin-top:8px; display:flex; gap:12px;">
+          <button type="button" class="btn btn-outline" id="back-to-2">Back</button>
+          <button type="submit" class="btn btn-primary">Confirm booking</button>
+        </div>
+      </form>
+    </div>
+    <div class="summary-card">
+      <h4>Your booking</h4>
+      <div class="summary-row"><span class="k">Treatment</span><span class="v" id="sum-service-3">—</span></div>
+      <div class="summary-row"><span class="k">Date</span><span class="v" id="sum-date-3">—</span></div>
+      <div class="summary-row"><span class="k">Time</span><span class="v" id="sum-time-3">—</span></div>
+      <p class="summary-note">By confirming, you'll receive an email confirmation. The clinic will also be notified immediately.</p>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION -->
+  <div id="step-confirm" style="display:none;">
+    <div class="confirm-box">
+      <div class="confirm-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L19 7" stroke="#3E6259" stroke-width="1.8"/></svg>
+      </div>
+      <h2>Your appointment is booked.</h2>
+      <p>We've sent a confirmation to your email. The clinic has also been notified and may call to confirm any final details.</p>
+      <div class="confirm-ref" id="confirm-ref">REF-000000</div>
+      <div>
+        <a href="index.html" class="btn btn-outline">Back to home</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-bottom" style="border-top:none; padding-top:0;">
+      <span>© 2026 Lumen Aesthetics</span>
+      <span>Sydney, NSW</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/booking.js"></script>
+</body>
+</html>

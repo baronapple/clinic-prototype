@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free consultation &amp; contact — Lumen Aesthetics</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    padding: 64px 0 96px;
+    align-items: start;
+  }
+  .info-block { padding-top: 8px; }
+  .info-block h1 { font-size: 38px; margin-bottom: 16px; }
+  .info-block p.lede { margin-bottom: 40px; }
+  .info-row {
+    display: flex;
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+  .info-row:first-of-type { border-top: 1px solid var(--line); margin-top: 8px; }
+  .info-row .k { font-family: var(--mono); font-size: 12px; color: var(--teal); width: 90px; flex-shrink: 0; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 2px; }
+  .info-row .v { font-size: 15px; }
+  .info-row .v span { display: block; color: var(--grey); font-size: 13.5px; margin-top: 2px; }
+  @media (max-width: 860px) { .contact-layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10.5" stroke="#3E6259" stroke-width="1.1"/>
+        <circle cx="12" cy="12" r="6.5" stroke="#3E6259" stroke-width="1.1"/>
+        <circle cx="12" cy="12" r="2.5" stroke="#C9A875" stroke-width="1.1"/>
+      </svg>
+      Lumen Aesthetics
+    </a>
+    <nav class="nav-links">
+      <a href="tixel.html">Tixel</a>
+      <a href="hifu.html">HIFU</a>
+      <a href="fat-freezing.html">Fat Freezing</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="contact.html" class="btn btn-outline btn-small">Free consultation</a>
+      <a href="book.html" class="btn btn-primary btn-small">Book now</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap contact-layout">
+  <div class="info-block">
+    <span class="eyebrow">Get in touch</span>
+    <h1 style="margin-top:16px;">Ask a question, or request a free consultation.</h1>
+    <p class="lede">No obligation, no payment. Tell us what you're considering and a practitioner will get back to you to talk it through.</p>
+
+    <div class="info-row">
+      <span class="k">Address</span>
+      <span class="v">142 Oxford Street, Paddington NSW 2021</span>
+    </div>
+    <div class="info-row">
+      <span class="k">Phone</span>
+      <span class="v">(02) 8210 4471</span>
+    </div>
+    <div class="info-row">
+      <span class="k">Email</span>
+      <span class="v">hello@lumenaesthetics.com.au</span>
+    </div>
+    <div class="info-row">
+      <span class="k">Hours</span>
+      <span class="v">Mon–Sat, 9am–6pm<span>Closed Sundays &amp; public holidays</span></span>
+    </div>
+  </div>
+
+  <div>
+    <div id="enquiry-form-wrap">
+      <p class="panel-title">Send an enquiry</p>
+      <form id="enquiry-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="e-name">Full name</label>
+            <input type="text" id="e-name" required placeholder="Jane Smith">
+          </div>
+          <div class="field">
+            <label for="e-phone">Phone number</label>
+            <input type="tel" id="e-phone" required placeholder="04XX XXX XXX">
+          </div>
+          <div class="field full">
+            <label for="e-email">Email address</label>
+            <input type="email" id="e-email" required placeholder="jane@email.com">
+          </div>
+          <div class="field full">
+            <label for="e-interest">What are you interested in?</label>
+            <select id="e-interest" required style="font-family: var(--sans); font-size: 14.5px; padding: 11px 14px; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--white); color: var(--ink);">
+              <option value="">Select an option</option>
+              <option value="not-sure">Not sure yet — that's why I'm asking</option>
+              <option value="tixel">Tixel</option>
+              <option value="hifu">HIFU</option>
+              <option value="fat-freezing">Fat freezing</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="e-message">Tell us a bit about what you're hoping to address</label>
+            <textarea id="e-message" placeholder="E.g. I have some acne scarring on my cheeks and I'm not sure what would help..." style="min-height: 110px;"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send enquiry</button>
+      </form>
+    </div>
+
+    <div id="enquiry-confirm" style="display:none; text-align:center; padding: 48px 0;">
+      <div class="confirm-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L19 7" stroke="#3E6259" stroke-width="1.8"/></svg>
+      </div>
+      <h2 style="font-size:24px; margin-bottom:10px;">Thanks — we've got your enquiry.</h2>
+      <p style="color:var(--grey); margin-bottom:0;">A practitioner will be in touch within one business day to talk through your options.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-bottom" style="border-top:1px solid var(--line); padding-top:24px;">
+      <span>© 2026 Lumen Aesthetics</span>
+      <span>Sydney, NSW</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('enquiry-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  // In production: Supabase insert into `enquiries` table + email trigger to clinic owner.
+  console.log('Enquiry submitted (mock):', {
+    name: document.getElementById('e-name').value,
+    phone: document.getElementById('e-phone').value,
+    email: document.getElementById('e-email').value,
+    interest: document.getElementById('e-interest').value,
+    message: document.getElementById('e-message').value
+  });
+  document.getElementById('enquiry-form-wrap').style.display = 'none';
+  document.getElementById('enquiry-confirm').style.display = '';
+});
+</script>
+
+</body>
+</html>
