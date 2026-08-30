@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — Lumen Aesthetics</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* ---- Page header ---- */
+  .page-hero {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--line);
+  }
+  .page-hero .eyebrow { margin-bottom: 16px; }
+  .page-hero h1 { font-size: 44px; margin-bottom: 14px; }
+  .page-hero p { color: var(--grey); max-width: 520px; font-size: 15.5px; }
+
+  /* ---- Pricing layout ---- */
+  .pricing-section { padding: 72px 0 96px; }
+
+  .treatment-block { margin-bottom: 64px; }
+  .treatment-block:last-child { margin-bottom: 0; }
+
+  .treatment-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line-strong);
+    margin-bottom: 0;
+  }
+  .treatment-heading h2 { font-size: 26px; }
+  .treatment-heading .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  /* Table */
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .price-table thead th {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grey);
+    padding: 14px 0;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    font-weight: 400;
+  }
+  .price-table thead th:last-child { text-align: right; }
+
+  .price-table tbody tr {
+    border-bottom: 1px solid var(--line);
+    transition: background 0.14s ease;
+  }
+  .price-table tbody tr:last-child { border-bottom: none; }
+  .price-table tbody tr:hover { background: rgba(62, 98, 89, 0.04); }
+
+  .price-table td {
+    padding: 18px 0;
+    font-size: 15px;
+    vertical-align: top;
+  }
+  .price-table td.item-name { font-weight: 500; width: 30%; }
+  .price-table td.item-desc {
+    color: var(--grey);
+    font-size: 13.5px;
+    padding-right: 24px;
+    line-height: 1.55;
+  }
+  .price-table td.item-duration {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--grey);
+    white-space: nowrap;
+    width: 90px;
+  }
+  .price-table td.item-price {
+    text-align: right;
+    white-space: nowrap;
+    width: 120px;
+  }
+  .price-table td.item-price .price-main {
+    font-family: var(--mono);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+    display: block;
+  }
+  .price-table td.item-price .price-note {
+    font-size: 12px;
+    color: var(--grey);
+    display: block;
+    margin-top: 3px;
+  }
+
+  /* Package badge */
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .badge-teal { background: var(--teal-light); color: var(--teal); }
+  .badge-bronze { background: #F5EDD9; color: #8C6A30; }
+
+  /* ---- Disclaimer / note strip ---- */
+  .pricing-note {
+    background: var(--teal-light);
+    border-left: 2px solid var(--teal);
+    padding: 18px 24px;
+    border-radius: 0 3px 3px 0;
+    margin-bottom: 48px;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .pricing-note strong { font-weight: 600; }
+
+  /* ---- CTA at bottom ---- */
+  .pricing-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 40px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-top: 72px;
+    background: var(--white);
+  }
+  .pricing-cta h3 { font-size: 22px; margin-bottom: 8px; }
+  .pricing-cta p { color: var(--grey); font-size: 14.5px; margin: 0; }
+  .pricing-cta-actions { display: flex; gap: 12px; flex-shrink: 0; }
+
+  @media (max-width: 860px) {
+    .price-table td.item-desc { display: none; }
+    .pricing-cta { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">
+      <svg class="mark" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10.5" stroke="#3E6259" stroke-width="1.1"/>
+        <circle cx="12" cy="12" r="6.5" stroke="#3E6259" stroke-width="1.1"/>
+        <circle cx="12" cy="12" r="2.5" stroke="#C9A875" stroke-width="1.1"/>
+      </svg>
+      Lumen Aesthetics
+    </a>
+    <nav class="nav-links">
+      <a href="tixel.html">Fractional Thermal Skin Treatment</a>
+      <a href="hifu.html">HIFU</a>
+      <a href="fat-freezing.html">Fat Freezing</a>
+      <a href="price.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="contact.html" class="btn btn-outline btn-small">Free consultation</a>
+      <a href="book.html" class="btn btn-primary btn-small">Book now</a>
+    </div>
+  </div>
+</header>
+
+<!-- Page hero -->
+<div class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Transparent pricing</span>
+    <h1>What each treatment costs.</h1>
+    <p>No hidden fees, no surprise upsells at the appointment. Every price includes your full session with a registered practitioner.</p>
+  </div>
+</div>
+
+<div class="wrap pricing-section">
+
+  <div class="pricing-note">
+    <strong>Not sure which treatment is right for you?</strong> Prices are here for reference, but we always recommend a free consultation first — so you're not spending money on something that might not match your concern.
+  </div>
+
+  <!-- TIXEL -->
+  <div class="treatment-block">
+    <div class="treatment-heading">
+      <h2>Fractional Thermal Skin Treatment (Tixel)</h2>
+      <span class="tag">001 · Skin resurfacing</span>
+    </div>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Treatment</th>
+          <th>Description</th>
+          <th>Duration</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="item-name">Full face</td>
+          <td class="item-desc">Full facial resurfacing targeting overall skin texture, fine lines and tone. Suitable for first-time Tixel clients.</td>
+          <td class="item-duration">60 min</td>
+          <td class="item-price">
+            <span class="price-main">$450</span>
+            <span class="price-note">per session</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-name">Face &amp; neck</td>
+          <td class="item-desc">Extended treatment covering the full face and décolletage. Recommended for clients with sun damage or uneven skin tone extending to the neck.</td>
+          <td class="item-duration">80 min</td>
+          <td class="item-price">
+            <span class="price-main">$580</span>
+            <span class="price-note">per session</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-name">Targeted zone</td>
+          <td class="item-desc">Focused treatment on a specific area — forehead, cheeks, or around the eyes. Best for isolated concerns like acne scarring.</td>
+          <td class="item-duration">30 min</td>
+          <td class="item-price">
+            <span class="price-main">$280</span>
+            <span class="price-note">per session</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-name">
+            Course of 3 — full face
+            <span class="badge badge-teal">Save $135</span>
+          </td>
+          <td class="item-desc">Three full-face sessions spaced 4–6 weeks apart. Recommended for best long-term results on texture and fine lines.</td>
+          <td class="item-duration">60 min ×3</td>
+          <td class="item-price">
+            <span class="price-main">$1,215</span>
+            <span class="price-note">$405 / session</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-name">
+            Course of 6 — full face
+            <span class="badge badge-bronze">Best value</span>
+          </td>
+          <td class="item-desc">Six-session programme for deeper concerns including acne scarring, moderate sun damage, and persistent uneven texture.</td>
+          <td class="item-duration">60 min ×6</td>
+          <td class="item-price">
+            <span class="price-main">$2,250</span>
+            <span class="price-note">$375 / session</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- HIFU -->
+  <div class="treatment-block">
+    <div class="treatment-heading">
+      <h2>HIFU</h2>
+      <span class="tag">002 · Non-surgical lift</span>
+    </div>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Treatment</th>
+          <th>Description</th>
+          <th>Duration</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="item-name">Full face lift</td>
+          <td class="item-desc">Targets the full face — brow, mid-face and jawline — to lift and tighten through deep collagen stimulation.</td>
+          <td class="item-duration">60 min</td>
+          <td class="item-price">
+            <span class="price-main">$799</span>
+            <span class="price-note">per session</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-name">Face &amp; neck</td>
+          <td class="item-desc">Full face treatment with additional focus on neck laxity and jowl definition. Most popular option for clients over 40.</td>
+          <td class="item-duration">90 min</td>
+          <td class="item-price">
+            <span class="price-main">$999</span>
+            <span class="price-note">per session</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-name">Brow &amp; eye lift</td>
+          <td class="item-desc">Precise treatment to lift hooded brows and reduce the appearance of drooping eyelid skin without surgery.</td>
+          <td class="item-duration">30 min</td>
+          <td class="item-price">
+            <span class="price-main">$450</span>
+            <span class="price-note">per session</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-name">Neck &amp; décolletage</td>
+          <td class="item-desc">Standalone neck treatment for skin laxity and the early appearance of tech neck lines.</td>
+          <td class="item-duration">45 min</td>
+          <td class="item-price">
+            <span class="price-main">$550</span>
+            <span class="price-note">per session</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-name">
+            Course of 3 — face &amp; neck
+            <span class="badge badge-teal">Save $300</span>
+          </td>
+          <td class="item-desc">Three face and neck sessions spaced 3–4 months apart. Optimal for maintaining lift as collagen continues to build between sessions.</td>
+          <td class="item-duration">90 min ×3</td>
+          <td class="item-price">
+            <span class="price-main">$2,697</span>
+            <span class="price-note">$899 / session</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FAT FREEZING -->
+  <div class="treatment-block">
+    <div class="treatment-heading">
+      <h2>Fat Freezing</h2>
+      <span class="tag">003 · Body contouring</span>
+    </div>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Treatment</th>
+          <th>Description</th>
+          <th>Duration</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="item-name">Single area</td>
+          <td class="item-desc">One applicator on one treatment zone — abdomen upper or lower, flanks, inner thighs, or upper arms.</td>
+          <td class="item-duration">60 min</td>
+          <td class="item-price">
+            <span class="price-main">$650</span>
+            <span class="price-note">per session</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-name">Double area</td>
+          <td class="item-desc">Two applicators applied simultaneously to two adjacent zones. Most efficient for treating the full abdomen or both flanks in one visit.</td>
+          <td class="item-duration">60 min</td>
+          <td class="item-price">
+            <span class="price-main">$1,100</span>
+            <span class="price-note">per session</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-name">Full body package
+            <span class="badge badge-bronze">Popular</span>
+          </td>
+          <td class="item-desc">Four areas treated across two visits — typically abdomen, flanks, and thighs. Includes a review consultation between sessions.</td>
+          <td class="item-duration">2 visits</td>
+          <td class="item-price">
+            <span class="price-main">$1,999</span>
+            <span class="price-note">total</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-name">
+            Double area ×3 sessions
+            <span class="badge badge-teal">Save $180</span>
+          </td>
+          <td class="item-desc">Three sessions on the same double area, spaced 6–8 weeks apart. Recommended for areas with more significant volume concerns.</td>
+          <td class="item-duration">60 min ×3</td>
+          <td class="item-price">
+            <span class="price-main">$3,120</span>
+            <span class="price-note">$1,040 / session</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-name">Small area add-on</td>
+          <td class="item-desc">Added to any existing booking — chin, bra line, or knees. Cannot be booked as a standalone session.</td>
+          <td class="item-duration">30 min</td>
+          <td class="item-price">
+            <span class="price-main">$350</span>
+            <span class="price-note">add-on only</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Bottom CTA -->
+  <div class="pricing-cta">
+    <div>
+      <h3>Not sure what to book?</h3>
+      <p>A free 20-minute consultation lets us recommend the right treatment and number of sessions for your specific concern — before you spend anything.</p>
+    </div>
+    <div class="pricing-cta-actions">
+      <a href="contact.html" class="btn btn-primary">Request free consultation</a>
+      <a href="book.html" class="btn btn-outline">Book now</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h5>Lumen Aesthetics</h5>
+        <p style="color: var(--grey); max-width: 280px;">A small Sydney clinic focused on three treatments, done carefully.</p>
+      </div>
+      <div>
+        <h5>Treatments</h5>
+        <a href="tixel.html">Fractional Thermal Skin Treatment</a>
+        <a href="hifu.html">HIFU</a>
+        <a href="fat-freezing.html">Fat freezing</a>
+      </div>
+      <div>
+        <h5>Visit</h5>
+        <a href="book.html">Book an appointment</a>
+        <a href="contact.html">Free consultation</a>
+        <a href="price.html">Pricing</a>
+      </div>
+      <div>
+        <h5>Clinic hours</h5>
+        <p style="color: var(--grey);">Mon–Sat, 9am–6pm</p>
+        <p style="color: var(--grey);">Closed Sundays</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lumen Aesthetics</span>
+      <span>Sydney, NSW</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
